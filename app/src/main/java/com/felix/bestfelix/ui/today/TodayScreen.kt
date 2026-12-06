@@ -30,6 +30,7 @@ import com.felix.bestfelix.ui.theme.BestFelixTheme
 @Composable
 fun TodayScreen(
     onOpenSettings: () -> Unit,
+    onOpenBoost: () -> Unit,
     modifier: Modifier = Modifier,
     viewModel: TodayViewModel = hiltViewModel(),
 ) {
@@ -82,7 +83,11 @@ fun TodayScreen(
                     verticalArrangement = Arrangement.spacedBy(12.dp),
                 ) {
                     item {
-                        TodayHeader(state = state, onOpenSettings = onOpenSettings)
+                        TodayHeader(
+                            state = state,
+                            onOpenSettings = onOpenSettings,
+                            onOpenBoost = onOpenBoost,
+                        )
                     }
 
                     item {

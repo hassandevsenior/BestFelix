@@ -8,6 +8,7 @@ import androidx.navigation.NavType
 import androidx.navigation.compose.composable
 import androidx.navigation.navArgument
 import com.felix.bestfelix.domain.model.NoteCategory
+import com.felix.bestfelix.ui.boost.BoostScreen
 import com.felix.bestfelix.ui.finance.FinanceScreen
 import com.felix.bestfelix.ui.habits.HabitsScreen
 import com.felix.bestfelix.ui.notes.NotesScreen
@@ -34,7 +35,10 @@ fun BestFelixNavHost(
         modifier = modifier,
     ) {
         composable(TopLevelDestination.TODAY.route) {
-            TodayScreen(onOpenSettings = { navController.navigate(Routes.SETTINGS) })
+            TodayScreen(
+                onOpenSettings = { navController.navigate(Routes.SETTINGS) },
+                onOpenBoost = { navController.navigate(Routes.BOOST) { launchSingleTop = true } },
+            )
         }
         composable(TopLevelDestination.HABITS.route) {
             HabitsScreen(onOpenNotes = openNotes)
@@ -58,6 +62,9 @@ fun BestFelixNavHost(
         }
         composable(Routes.SETTINGS) {
             SettingsScreen(onBack = { navController.popBackStack() })
+        }
+        composable(Routes.BOOST) {
+            BoostScreen(onBack = { navController.popBackStack() })
         }
     }
 }

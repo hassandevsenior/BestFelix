@@ -5,8 +5,14 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Bolt
 import androidx.compose.material.icons.outlined.Settings
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
@@ -29,6 +35,7 @@ import com.felix.bestfelix.ui.theme.BestFelixTheme
 fun TodayHeader(
     state: TodayUiState,
     onOpenSettings: () -> Unit,
+    onOpenBoost: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val accents = BestFelixTheme.accents
@@ -53,6 +60,23 @@ fun TodayHeader(
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
+                }
+                // Les vidéos qui me remettent en mouvement, à portée d'un tap.
+                FilledTonalButton(
+                    onClick = onOpenBoost,
+                    colors = ButtonDefaults.filledTonalButtonColors(
+                        containerColor = accents.rewardContainer,
+                        contentColor = accents.onRewardContainer,
+                    ),
+                    contentPadding = ButtonDefaults.ButtonWithIconContentPadding,
+                ) {
+                    Icon(
+                        imageVector = Icons.Filled.Bolt,
+                        contentDescription = null,
+                        modifier = Modifier.size(ButtonDefaults.IconSize),
+                    )
+                    Spacer(Modifier.width(ButtonDefaults.IconSpacing))
+                    Text("Boost")
                 }
                 IconButton(onClick = onOpenSettings) {
                     Icon(

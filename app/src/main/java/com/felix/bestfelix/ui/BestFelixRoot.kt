@@ -1,5 +1,6 @@
 package com.felix.bestfelix.ui
 
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
@@ -9,6 +10,7 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.felix.bestfelix.ui.navigation.BestFelixBottomBar
 import com.felix.bestfelix.ui.navigation.BestFelixNavHost
+import com.felix.bestfelix.ui.navigation.Routes
 import com.felix.bestfelix.ui.navigation.TopLevelDestination
 
 @Composable
@@ -37,7 +39,8 @@ fun BestFelixRoot() {
     ) { padding ->
         BestFelixNavHost(
             navController = navController,
-            modifier = Modifier.padding(padding),
+            // Le fil de vidéos occupe tout l'écran, sous les barres système.
+            modifier = Modifier.padding(if (currentRoute == Routes.BOOST) PaddingValues() else padding),
         )
     }
 }

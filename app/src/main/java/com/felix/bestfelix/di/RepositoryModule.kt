@@ -1,11 +1,13 @@
 package com.felix.bestfelix.di
 
+import com.felix.bestfelix.data.repository.BoostVideoRepositoryImpl
 import com.felix.bestfelix.data.repository.FinanceRepositoryImpl
 import com.felix.bestfelix.data.repository.HabitRepositoryImpl
 import com.felix.bestfelix.data.repository.ProjectRepositoryImpl
 import com.felix.bestfelix.data.repository.NoteRepositoryImpl
 import com.felix.bestfelix.data.repository.QuitHabitRepositoryImpl
 import com.felix.bestfelix.data.repository.SavingRepositoryImpl
+import com.felix.bestfelix.domain.repository.BoostVideoRepository
 import com.felix.bestfelix.domain.repository.FinanceRepository
 import com.felix.bestfelix.domain.repository.HabitRepository
 import com.felix.bestfelix.domain.repository.ProjectRepository
@@ -39,4 +41,7 @@ abstract class RepositoryModule {
 
     @Binds @Singleton
     abstract fun bindFinanceRepository(impl: FinanceRepositoryImpl): FinanceRepository
+
+    @Binds @Singleton
+    abstract fun bindBoostVideoRepository(impl: BoostVideoRepositoryImpl): BoostVideoRepository
 }

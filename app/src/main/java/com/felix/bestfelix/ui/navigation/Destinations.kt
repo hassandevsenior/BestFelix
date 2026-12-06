@@ -40,6 +40,9 @@ enum class TopLevelDestination(
 object Routes {
     const val SETTINGS = "reglages"
 
+    /** Le fil de vidéos « boost », plein écran, sans barre d'onglets. */
+    const val BOOST = "boost"
+
     /** Ouvre le bloc-notes, éventuellement filtré sur une rubrique. */
     fun notes(category: NoteCategory?): String =
         "${TopLevelDestination.NOTES.route}?${NotesViewModel.CATEGORY_ARG}=" +
