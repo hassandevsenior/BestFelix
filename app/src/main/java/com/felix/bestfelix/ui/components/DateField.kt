@@ -5,8 +5,8 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.outlined.CalendarMonth
+import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material3.DatePicker
 import androidx.compose.material3.DatePickerDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -60,7 +60,7 @@ fun DateField(
         }
         if (clearable && date != null) {
             IconButton(onClick = { onDateChange(null) }) {
-                Icon(Icons.Filled.Close, contentDescription = "Retirer la date")
+                Icon(Icons.Rounded.Close, contentDescription = "Retirer la date")
             }
         }
     }

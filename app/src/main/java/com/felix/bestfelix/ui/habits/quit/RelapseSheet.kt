@@ -8,7 +8,7 @@ import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Warning
+import androidx.compose.material.icons.rounded.Warning
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -33,6 +33,9 @@ import androidx.compose.ui.unit.dp
 import com.felix.bestfelix.domain.pain.PainConstants
 import com.felix.bestfelix.domain.pain.RelapsePreview
 import com.felix.bestfelix.ui.components.DateField
+import com.felix.bestfelix.ui.components.mascot.Mascot
+import com.felix.bestfelix.ui.components.mascot.MascotMood
+import com.felix.bestfelix.ui.components.mascot.MascotStage
 import com.felix.bestfelix.ui.theme.BestFelixTheme
 import com.felix.bestfelix.ui.theme.tabular
 import java.time.LocalDate
@@ -71,6 +74,18 @@ fun RelapseSheet(
                 style = MaterialTheme.typography.titleLarge,
             )
 
+            // La Pousse fanée dit ce que coûte la rechute avant même qu'on lise le chiffre.
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.Center,
+            ) {
+                Mascot(
+                    stage = MascotStage.PLANT,
+                    mood = MascotMood.WILTED,
+                    modifier = Modifier.size(120.dp),
+                )
+            }
+
             Surface(
                 color = accents.painContainer,
                 contentColor = accents.onPainContainer,
@@ -85,7 +100,7 @@ fun RelapseSheet(
                         horizontalArrangement = Arrangement.spacedBy(8.dp),
                     ) {
                         Icon(
-                            imageVector = Icons.Filled.Warning,
+                            imageVector = Icons.Rounded.Warning,
                             contentDescription = null,
                             modifier = Modifier.size(20.dp),
                         )

@@ -3,6 +3,7 @@ package com.felix.bestfelix.data.db
 import androidx.room.Database
 import androidx.room.RoomDatabase
 import androidx.room.TypeConverters
+import com.felix.bestfelix.data.db.dao.FeedVideoDao
 import com.felix.bestfelix.data.db.dao.FinanceDao
 import com.felix.bestfelix.data.db.dao.HabitDao
 import com.felix.bestfelix.data.db.dao.NoteDao
@@ -11,6 +12,7 @@ import com.felix.bestfelix.data.db.dao.QuitHabitDao
 import com.felix.bestfelix.data.db.dao.SavingDao
 import com.felix.bestfelix.data.db.entity.CreditEntity
 import com.felix.bestfelix.data.db.entity.DepositEntity
+import com.felix.bestfelix.data.db.entity.FeedVideoEntity
 import com.felix.bestfelix.data.db.entity.HabitDayEntity
 import com.felix.bestfelix.data.db.entity.HabitEntity
 import com.felix.bestfelix.data.db.entity.IncomeEntity
@@ -38,8 +40,9 @@ import com.felix.bestfelix.data.db.entity.SavingGoalEntity
         RepaymentEntity::class,
         IncomeEntity::class,
         NoteEntity::class,
+        FeedVideoEntity::class,
     ],
-    version = 1,
+    version = 2,
     exportSchema = true,
 )
 @TypeConverters(Converters::class)
@@ -51,6 +54,7 @@ abstract class BestFelixDatabase : RoomDatabase() {
     abstract fun savingDao(): SavingDao
     abstract fun financeDao(): FinanceDao
     abstract fun noteDao(): NoteDao
+    abstract fun feedVideoDao(): FeedVideoDao
 
     companion object {
         const val NAME = "bestfelix.db"

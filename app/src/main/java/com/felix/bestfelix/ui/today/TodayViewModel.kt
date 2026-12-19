@@ -74,6 +74,8 @@ data class TodayUiState(
     val level: LevelProgress = LevelCalculator.progressFor(0),
     val perfectToday: Boolean = false,
     val quitHabits: List<TodayQuitHabit> = emptyList(),
+    /** Au moins une rechute enregistrée aujourd'hui : la seule donnée que la mascotte n'avait pas. */
+    val relapsedToday: Boolean = false,
     val projects: List<TodayProject> = emptyList(),
     val goals: List<TodayGoal> = emptyList(),
     val monthIncome: Long = 0,
@@ -96,6 +98,7 @@ private data class HabitsPart(
     val level: LevelProgress,
     val perfectToday: Boolean,
     val quitHabits: List<TodayQuitHabit>,
+    val relapsedToday: Boolean,
 )
 
 private data class WorkPart(
@@ -163,6 +166,7 @@ class TodayViewModel @Inject constructor(
                     heldStreak = pain.heldStreak,
                 )
             },
+            relapsedToday = quitHistories.any { today in it.brokenDays },
         )
     }.onEach { histories = it.histories }
 
@@ -206,6 +210,7 @@ class TodayViewModel @Inject constructor(
             level = habitsState.level,
             perfectToday = habitsState.perfectToday,
             quitHabits = habitsState.quitHabits,
+            relapsedToday = habitsState.relapsedToday,
             projects = work.projects,
             goals = work.goals,
             monthIncome = money.monthIncome,

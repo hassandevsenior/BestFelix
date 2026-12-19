@@ -32,7 +32,8 @@ fun BalanceChart(
 ) {
     val accents = BestFelixTheme.accents
     val outline = MaterialTheme.colorScheme.outlineVariant
-    val lineColor = if (points.lastOrNull()?.balance?.let { it < 0 } == true) accents.pain else accents.reward
+    val lineColor =
+        if (points.lastOrNull()?.balance?.let { it < 0 } == true) accents.painFill else accents.greenFill
 
     if (points.size < 2) {
         Box(
@@ -100,7 +101,7 @@ fun BalanceChart(
         for (index in 1 until points.size) {
             if (values[index] < values[index - 1]) {
                 drawCircle(
-                    color = accents.pain,
+                    color = accents.painFill,
                     radius = 3.dp.toPx(),
                     center = offsetOf(index),
                 )

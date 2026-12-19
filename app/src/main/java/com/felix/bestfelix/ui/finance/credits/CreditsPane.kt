@@ -9,8 +9,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.automirrored.outlined.ReceiptLong
+import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material3.ExtendedFloatingActionButton
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
@@ -75,7 +74,6 @@ fun CreditsPane(
             if (!state.loading && rows.isEmpty()) {
                 item {
                     EmptyState(
-                        icon = Icons.AutoMirrored.Outlined.ReceiptLong,
                         title = "Aucun crédit",
                         message = "Note ce que tu dois et ce qu'on te doit, avec la date limite : " +
                             "l'appli calcule le reste à payer et signale les retards.",
@@ -100,7 +98,7 @@ fun CreditsPane(
                 .align(Alignment.BottomEnd)
                 .padding(16.dp),
         ) {
-            Icon(Icons.Filled.Add, contentDescription = null)
+            Icon(Icons.Rounded.Add, contentDescription = null)
             Text("Crédit", modifier = Modifier.padding(start = 8.dp))
         }
     }

@@ -8,8 +8,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.outlined.Savings
+import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material3.ExtendedFloatingActionButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
@@ -40,7 +40,6 @@ fun SavingsPane(
     Box(modifier = modifier.fillMaxSize()) {
         if (!state.loading && state.rows.isEmpty()) {
             EmptyState(
-                icon = Icons.Outlined.Savings,
                 title = "Aucun objectif d'épargne",
                 message = "Fixe un montant cible et une échéance : l'appli te dira combien mettre " +
                     "de côté chaque mois pour la tenir.",
@@ -74,7 +73,7 @@ fun SavingsPane(
                 .align(Alignment.BottomEnd)
                 .padding(16.dp),
         ) {
-            Icon(Icons.Filled.Add, contentDescription = null)
+            Icon(Icons.Rounded.Add, contentDescription = null)
             Text("Objectif", modifier = Modifier.padding(start = 8.dp))
         }
     }

@@ -6,20 +6,20 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Button
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import com.felix.bestfelix.ui.components.mascot.Mascot
+import com.felix.bestfelix.ui.components.mascot.MascotMood
+import com.felix.bestfelix.ui.components.mascot.MascotStage
 
-/** Un état vide dit toujours quoi faire : jamais d'écran blanc. */
+/** Un état vide dit toujours quoi faire : jamais d'écran blanc, et la Pousse tient compagnie. */
 @Composable
 fun EmptyState(
-    icon: ImageVector,
     title: String,
     message: String,
     modifier: Modifier = Modifier,
@@ -33,11 +33,10 @@ fun EmptyState(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        Icon(
-            imageVector = icon,
-            contentDescription = null,
-            modifier = Modifier.size(40.dp),
-            tint = MaterialTheme.colorScheme.primary,
+        Mascot(
+            stage = MascotStage.SPROUT,
+            mood = MascotMood.NEUTRAL,
+            modifier = Modifier.size(96.dp),
         )
         Text(
             text = title,

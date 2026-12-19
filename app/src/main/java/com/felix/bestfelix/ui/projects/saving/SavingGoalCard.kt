@@ -8,7 +8,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
@@ -36,7 +36,8 @@ fun SavingGoalCard(
 ) {
     val accents = BestFelixTheme.accents
     val progress = row.progress
-    val barColor = if (progress.isReached) accents.success else accents.reward
+    // L'épargne est une progression, pas une récompense : elle reste verte, atteinte ou non.
+    val barColor = accents.greenFill
 
     Card(
         modifier = modifier.fillMaxWidth(),
@@ -64,8 +65,8 @@ fun SavingGoalCard(
                 }
                 if (progress.isReached) {
                     Surface(
-                        color = accents.successContainer,
-                        contentColor = accents.onSuccessContainer,
+                        color = MaterialTheme.colorScheme.primaryContainer,
+                        contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
                         shape = MaterialTheme.shapes.small,
                     ) {
                         Text(
@@ -117,7 +118,7 @@ fun SavingGoalCard(
                 Text(
                     text = "Échéance dépassée : ${DateFormatFr.short(row.goal.dueDate)}",
                     style = MaterialTheme.typography.bodySmall,
-                    color = accents.pain,
+                    color = accents.painText,
                 )
             }
 
@@ -127,7 +128,7 @@ fun SavingGoalCard(
             ) {
                 TextButton(onClick = onAddDeposit) {
                     Icon(
-                        imageVector = Icons.Filled.Add,
+                        imageVector = Icons.Rounded.Add,
                         contentDescription = null,
                         modifier = Modifier.size(18.dp),
                     )

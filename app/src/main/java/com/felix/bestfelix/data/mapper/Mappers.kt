@@ -2,6 +2,7 @@ package com.felix.bestfelix.data.mapper
 
 import com.felix.bestfelix.data.db.entity.CreditEntity
 import com.felix.bestfelix.data.db.entity.DepositEntity
+import com.felix.bestfelix.data.db.entity.FeedVideoEntity
 import com.felix.bestfelix.data.db.entity.HabitEntity
 import com.felix.bestfelix.data.db.entity.IncomeEntity
 import com.felix.bestfelix.data.db.entity.NoteEntity
@@ -12,6 +13,7 @@ import com.felix.bestfelix.data.db.entity.RepaymentEntity
 import com.felix.bestfelix.data.db.entity.SavingGoalEntity
 import com.felix.bestfelix.domain.model.Credit
 import com.felix.bestfelix.domain.model.Deposit
+import com.felix.bestfelix.domain.model.FeedVideo
 import com.felix.bestfelix.domain.model.Habit
 import com.felix.bestfelix.domain.model.Income
 import com.felix.bestfelix.domain.model.Note
@@ -140,3 +142,27 @@ fun IncomeEntity.toDomain(): Income = Income(id = id, amount = amount, date = da
 
 fun Income.toEntity(): IncomeEntity =
     IncomeEntity(id = id, amount = amount, date = date, source = source)
+
+fun FeedVideoEntity.toDomain(): FeedVideo = FeedVideo(
+    id = id,
+    uri = uri,
+    title = title,
+    durationMs = durationMs,
+    thumbName = thumbName,
+    addedAt = addedAt,
+    favorite = favorite,
+    playCount = playCount,
+    lastPlayedAt = lastPlayedAt,
+)
+
+fun FeedVideo.toEntity(): FeedVideoEntity = FeedVideoEntity(
+    id = id,
+    uri = uri,
+    title = title,
+    durationMs = durationMs,
+    thumbName = thumbName,
+    addedAt = addedAt,
+    favorite = favorite,
+    playCount = playCount,
+    lastPlayedAt = lastPlayedAt,
+)

@@ -8,6 +8,7 @@ import androidx.navigation.NavType
 import androidx.navigation.compose.composable
 import androidx.navigation.navArgument
 import com.felix.bestfelix.domain.model.NoteCategory
+import com.felix.bestfelix.ui.feed.FeedScreen
 import com.felix.bestfelix.ui.finance.FinanceScreen
 import com.felix.bestfelix.ui.habits.HabitsScreen
 import com.felix.bestfelix.ui.notes.NotesScreen
@@ -55,6 +56,9 @@ fun BestFelixNavHost(
             ),
         ) {
             NotesScreen()
+        }
+        composable(TopLevelDestination.BOOST.route) {
+            FeedScreen()
         }
         composable(Routes.SETTINGS) {
             SettingsScreen(onBack = { navController.popBackStack() })

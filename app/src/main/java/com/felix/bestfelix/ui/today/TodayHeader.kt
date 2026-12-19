@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material3.Card
@@ -21,6 +22,9 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.felix.bestfelix.core.format.DateFormatFr
 import com.felix.bestfelix.ui.components.ProgressRing
+import com.felix.bestfelix.ui.components.mascot.Mascot
+import com.felix.bestfelix.ui.components.mascot.MascotMood
+import com.felix.bestfelix.ui.components.mascot.MascotRules
 import com.felix.bestfelix.ui.components.XpBar
 import com.felix.bestfelix.ui.theme.BestFelixTheme
 
@@ -42,6 +46,13 @@ fun TodayHeader(
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             Row(verticalAlignment = Alignment.CenterVertically) {
+                Mascot(
+                    stage = MascotRules.stageFor(state.level.level),
+                    mood = state.mascotMood,
+                    modifier = Modifier.size(84.dp),
+                    // Le compteur de validations sert de déclencheur au rebond.
+                    bounceOn = state.validatedCount,
+                )
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
                         text = "Salut Félix",
@@ -87,3 +98,12 @@ fun TodayHeader(
         }
     }
 }
+
+/** La Pousse lit l'état du jour tel que l'écran le reçoit déjà : rien de nouveau à calculer. */
+internal val TodayUiState.mascotMood: MascotMood
+    get() = MascotRules.moodFor(
+        validatedToday = validatedCount,
+        perfectToday = perfectToday,
+        relapsedToday = relapsedToday,
+        hasDebt = quitHabits.any { it.isDebt },
+    )

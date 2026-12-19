@@ -3,6 +3,8 @@ package com.felix.bestfelix.di
 import android.content.Context
 import androidx.room.Room
 import com.felix.bestfelix.data.db.BestFelixDatabase
+import com.felix.bestfelix.data.db.MIGRATION_1_2
+import com.felix.bestfelix.data.db.dao.FeedVideoDao
 import com.felix.bestfelix.data.db.dao.FinanceDao
 import com.felix.bestfelix.data.db.dao.HabitDao
 import com.felix.bestfelix.data.db.dao.NoteDao
@@ -25,6 +27,7 @@ object DatabaseModule {
     fun provideDatabase(@ApplicationContext context: Context): BestFelixDatabase =
         Room.databaseBuilder(context, BestFelixDatabase::class.java, BestFelixDatabase.NAME)
             // Clés étrangères actives : supprimer une habitude emporte ses jours validés.
+            .addMigrations(MIGRATION_1_2)
             .build()
 
     @Provides fun provideHabitDao(db: BestFelixDatabase): HabitDao = db.habitDao()
@@ -38,4 +41,6 @@ object DatabaseModule {
     @Provides fun provideFinanceDao(db: BestFelixDatabase): FinanceDao = db.financeDao()
 
     @Provides fun provideNoteDao(db: BestFelixDatabase): NoteDao = db.noteDao()
+
+    @Provides fun provideFeedVideoDao(db: BestFelixDatabase): FeedVideoDao = db.feedVideoDao()
 }

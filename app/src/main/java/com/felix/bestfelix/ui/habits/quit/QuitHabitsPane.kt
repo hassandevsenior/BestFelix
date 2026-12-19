@@ -8,8 +8,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.outlined.DoNotDisturbOn
+import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material3.ExtendedFloatingActionButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.SnackbarHostState
@@ -51,7 +50,6 @@ fun QuitHabitsPane(
     Box(modifier = modifier.fillMaxSize()) {
         if (!state.loading && state.rows.isEmpty()) {
             EmptyState(
-                icon = Icons.Outlined.DoNotDisturbOn,
                 title = "Aucune habitude à abandonner",
                 message = "Ajoute une habitude à arrêter : chaque jour tenu rapporte des XP, " +
                     "chaque rechute en efface sept jours. La courbe montre tout.",
@@ -91,7 +89,7 @@ fun QuitHabitsPane(
                 .align(Alignment.BottomEnd)
                 .padding(16.dp),
         ) {
-            Icon(Icons.Filled.Add, contentDescription = null)
+            Icon(Icons.Rounded.Add, contentDescription = null)
             Text("À abandonner", modifier = Modifier.padding(start = 8.dp))
         }
     }

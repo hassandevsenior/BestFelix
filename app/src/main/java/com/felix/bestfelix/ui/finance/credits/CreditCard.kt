@@ -58,8 +58,8 @@ fun CreditCard(
                 when {
                     row.settled -> Pill(
                         text = "Soldé",
-                        container = accents.successContainer,
-                        content = accents.onSuccessContainer,
+                        container = MaterialTheme.colorScheme.primaryContainer,
+                        content = MaterialTheme.colorScheme.onPrimaryContainer,
                     )
                     row.overdue -> Pill(
                         text = "En retard",
@@ -77,7 +77,7 @@ fun CreditCard(
                 },
                 style = MaterialTheme.typography.headlineSmall.tabular(),
                 fontWeight = FontWeight.Bold,
-                color = if (iOwe) accents.pain else accents.success,
+                color = if (iOwe) accents.painText else accents.greenText,
             )
 
             if (row.paid > 0 && !row.settled) {

@@ -158,8 +158,8 @@ fun TodayScreen(
                                 StatTile(
                                     label = "Entrées du mois",
                                     amount = state.monthIncome,
-                                    container = MaterialTheme.colorScheme.primaryContainer,
-                                    content = MaterialTheme.colorScheme.onPrimaryContainer,
+                                    container = MaterialTheme.colorScheme.surfaceVariant,
+                                    content = MaterialTheme.colorScheme.onSurfaceVariant,
                                     modifier = Modifier.weight(1f),
                                 )
                                 StatTile(
@@ -172,8 +172,8 @@ fun TodayScreen(
                                 StatTile(
                                     label = "On me doit",
                                     amount = state.totalOwedToMe,
-                                    container = accents.successContainer,
-                                    content = accents.onSuccessContainer,
+                                    container = MaterialTheme.colorScheme.primaryContainer,
+                                    content = MaterialTheme.colorScheme.onPrimaryContainer,
                                     modifier = Modifier.weight(1f),
                                 )
                             }

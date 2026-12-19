@@ -12,8 +12,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.outlined.Payments
+import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material3.ExtendedFloatingActionButton
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -47,7 +46,6 @@ fun IncomesPane(
     Box(modifier = modifier.fillMaxSize()) {
         if (!state.loading && state.incomeMonths.isEmpty()) {
             EmptyState(
-                icon = Icons.Outlined.Payments,
                 title = "Aucune entrée",
                 message = "Note tes entrées d'argent avec leur source : elles sont regroupées " +
                     "par mois, avec le total de chaque mois.",
@@ -102,7 +100,7 @@ fun IncomesPane(
                 .align(Alignment.BottomEnd)
                 .padding(16.dp),
         ) {
-            Icon(Icons.Filled.Add, contentDescription = null)
+            Icon(Icons.Rounded.Add, contentDescription = null)
             Text("Entrée", modifier = Modifier.padding(start = 8.dp))
         }
     }

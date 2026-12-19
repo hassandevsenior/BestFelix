@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Calque monochrome des icônes thématiques (Android 13+) : la même silhouette, à plat. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#000000"
+        android:pathData="M49.0,47.3 A5.0,5.0 0 0 1 59.0,47.3 L59.0,80.9 A5.0,5.0 0 0 1 49.0,80.9 Z" />
+    <path
+        android:fillColor="#000000"
+        android:pathData="M54.0,58.5 Q76.5,69.8 80.9,45.0 Q58.4,33.7 54.0,58.5 Z" />
+    <path
+        android:fillColor="#000000"
+        android:pathData="M54.0,65.2 Q51.2,37.2 24.9,47.3 Q27.7,75.3 54.0,65.2 Z" />
+    <path
+        android:fillColor="#000000"
+        android:pathData="M45.0,33.8 A9.0,9.0 0 1 1 63.0,33.8 A9.0,9.0 0 1 1 45.0,33.8 Z" />
+</vector>

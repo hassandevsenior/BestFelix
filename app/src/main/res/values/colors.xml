@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="launch_background">#FBFAFF</color>
-    <color name="ic_launcher_background">#2E3192</color>
+    <!-- Fond lavande de la charte : écran de lancement et arrière-plan de l'icône. -->
+    <color name="launch_background">#F3F0FA</color>
+    <color name="ic_launcher_background">#F3F0FA</color>
 </resources>

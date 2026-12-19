@@ -12,8 +12,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.filled.LocalFireDepartment
+import androidx.compose.material.icons.rounded.Check
+import androidx.compose.material.icons.rounded.LocalFireDepartment
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
@@ -69,7 +69,7 @@ fun TodayHabitRow(
         ) {
             Box(contentAlignment = Alignment.Center) {
                 Icon(
-                    imageVector = Icons.Filled.Check,
+                    imageVector = Icons.Rounded.Check,
                     contentDescription = null,
                     modifier = Modifier.size(20.dp),
                 )
@@ -87,7 +87,7 @@ fun TodayHabitRow(
             horizontalArrangement = Arrangement.spacedBy(3.dp),
         ) {
             Icon(
-                imageVector = Icons.Filled.LocalFireDepartment,
+                imageVector = Icons.Rounded.LocalFireDepartment,
                 contentDescription = null,
                 modifier = Modifier.size(14.dp),
                 tint = if (habit.streak > 0) accents.reward else MaterialTheme.colorScheme.outline,
@@ -131,7 +131,7 @@ fun TodayQuitHabitRow(
             },
             style = MaterialTheme.typography.titleMedium.tabular(),
             fontWeight = FontWeight.SemiBold,
-            color = if (quitHabit.isDebt) accents.pain else accents.success,
+            color = if (quitHabit.isDebt) accents.painText else accents.greenText,
         )
     }
 }
@@ -191,7 +191,7 @@ fun TodayGoalRow(
     modifier: Modifier = Modifier,
 ) {
     val accents = BestFelixTheme.accents
-    val barColor = if (item.progress.isReached) accents.success else accents.reward
+    val barColor = accents.greenFill
 
     Column(
         modifier = modifier

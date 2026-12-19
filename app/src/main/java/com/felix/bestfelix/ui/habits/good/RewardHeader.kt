@@ -8,9 +8,9 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.CheckCircle
-import androidx.compose.material.icons.filled.EmojiEvents
-import androidx.compose.material.icons.filled.LocalFireDepartment
+import androidx.compose.material.icons.rounded.EmojiEvents
+import androidx.compose.material.icons.rounded.LocalFireDepartment
+import androidx.compose.material.icons.rounded.TaskAlt
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
@@ -58,10 +58,10 @@ fun RewardHeader(
                     horizontalArrangement = Arrangement.spacedBy(4.dp),
                 ) {
                     Icon(
-                        imageVector = Icons.Filled.CheckCircle,
+                        imageVector = Icons.Rounded.TaskAlt,
                         contentDescription = null,
                         modifier = Modifier.size(16.dp),
-                        tint = accents.reward,
+                        tint = accents.rewardText,
                     )
                     Text(
                         text = "${state.validatedTodayCount} / ${state.habitCount} aujourd'hui",
@@ -73,10 +73,10 @@ fun RewardHeader(
                     horizontalArrangement = Arrangement.spacedBy(4.dp),
                 ) {
                     Icon(
-                        imageVector = Icons.Filled.LocalFireDepartment,
+                        imageVector = Icons.Rounded.LocalFireDepartment,
                         contentDescription = null,
                         modifier = Modifier.size(16.dp),
-                        tint = accents.reward,
+                        tint = accents.rewardText,
                     )
                     Text(
                         text = "Record : ${state.bestStreakOverall} j",
@@ -136,7 +136,7 @@ private fun BadgeRow(
                     verticalArrangement = Arrangement.Center,
                 ) {
                     Icon(
-                        imageVector = Icons.Filled.EmojiEvents,
+                        imageVector = Icons.Rounded.EmojiEvents,
                         contentDescription = null,
                         modifier = Modifier.size(14.dp),
                     )

@@ -8,7 +8,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.HeartBroken
+import androidx.compose.material.icons.rounded.HeartBroken
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
@@ -41,7 +41,7 @@ fun QuitHabitCard(
     modifier: Modifier = Modifier,
 ) {
     val accents = BestFelixTheme.accents
-    val balanceColor = if (row.pain.isDebt) accents.pain else accents.success
+    val balanceColor = if (row.pain.isDebt) accents.painText else accents.greenText
 
     Card(
         modifier = modifier.fillMaxWidth(),
@@ -114,7 +114,7 @@ fun QuitHabitCard(
                 modifier = Modifier.fillMaxWidth(),
             ) {
                 Icon(
-                    imageVector = Icons.Filled.HeartBroken,
+                    imageVector = Icons.Rounded.HeartBroken,
                     contentDescription = null,
                     modifier = Modifier.size(18.dp),
                 )

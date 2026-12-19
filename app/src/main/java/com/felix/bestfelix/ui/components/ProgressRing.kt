@@ -62,7 +62,7 @@ fun ProgressRing(
             )
             if (animated > 0f) {
                 drawArc(
-                    color = accents.reward,
+                    color = accents.greenFill,
                     startAngle = -90f,
                     sweepAngle = 360f * animated,
                     useCenter = false,

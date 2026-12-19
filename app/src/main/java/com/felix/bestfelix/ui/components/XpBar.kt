@@ -47,7 +47,7 @@ fun XpBar(
             Text(
                 text = "${progress.xp} XP",
                 style = MaterialTheme.typography.labelLarge.tabular(),
-                color = accents.reward,
+                color = accents.rewardText,
             )
         }
         LinearProgressIndicator(

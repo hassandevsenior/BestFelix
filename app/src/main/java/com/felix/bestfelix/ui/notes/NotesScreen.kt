@@ -13,10 +13,9 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.outlined.StickyNote2
-import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.outlined.Search
+import androidx.compose.material.icons.rounded.Add
+import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExtendedFloatingActionButton
 import androidx.compose.material3.FilterChip
@@ -69,7 +68,7 @@ fun NotesScreen(
                     trailingIcon = {
                         if (state.query.isNotEmpty()) {
                             IconButton(onClick = { viewModel.search("") }) {
-                                Icon(Icons.Filled.Close, contentDescription = "Effacer la recherche")
+                                Icon(Icons.Rounded.Close, contentDescription = "Effacer la recherche")
                             }
                         }
                     },
@@ -101,7 +100,6 @@ fun NotesScreen(
 
                 if (!state.loading && state.notes.isEmpty()) {
                     EmptyState(
-                        icon = Icons.AutoMirrored.Outlined.StickyNote2,
                         title = if (state.query.isNotBlank()) {
                             "Aucune note trouvée"
                         } else {
@@ -142,7 +140,7 @@ fun NotesScreen(
                     .align(Alignment.BottomEnd)
                     .padding(16.dp),
             ) {
-                Icon(Icons.Filled.Add, contentDescription = null)
+                Icon(Icons.Rounded.Add, contentDescription = null)
                 Text("Note", modifier = Modifier.padding(start = 8.dp))
             }
         }

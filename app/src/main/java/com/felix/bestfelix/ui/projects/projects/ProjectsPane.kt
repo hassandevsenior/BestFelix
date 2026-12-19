@@ -11,8 +11,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.outlined.WorkOutline
+import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material3.ExtendedFloatingActionButton
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
@@ -75,7 +74,6 @@ fun ProjectsPane(
             if (!state.loading && rows.isEmpty()) {
                 item {
                     EmptyState(
-                        icon = Icons.Outlined.WorkOutline,
                         title = if (showDone) "Aucun projet terminé" else "Aucun projet actif",
                         message = if (showDone) {
                             "Les projets que tu passes en « Terminé » arrivent ici."
@@ -102,7 +100,7 @@ fun ProjectsPane(
                 .align(Alignment.BottomEnd)
                 .padding(16.dp),
         ) {
-            Icon(Icons.Filled.Add, contentDescription = null)
+            Icon(Icons.Rounded.Add, contentDescription = null)
             Text("Projet", modifier = Modifier.padding(start = 8.dp))
         }
     }

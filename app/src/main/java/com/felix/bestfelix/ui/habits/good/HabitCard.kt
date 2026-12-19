@@ -14,9 +14,9 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.filled.LocalFireDepartment
-import androidx.compose.material.icons.filled.Shield
+import androidx.compose.material.icons.rounded.Check
+import androidx.compose.material.icons.rounded.LocalFireDepartment
+import androidx.compose.material.icons.rounded.Shield
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
@@ -95,10 +95,10 @@ fun HabitCard(
                             horizontalArrangement = Arrangement.spacedBy(3.dp),
                         ) {
                             Icon(
-                                imageVector = Icons.Filled.LocalFireDepartment,
+                                imageVector = Icons.Rounded.LocalFireDepartment,
                                 contentDescription = null,
                                 modifier = Modifier.size(14.dp),
-                                tint = if (row.streak > 0) accents.reward else MaterialTheme.colorScheme.outline,
+                                tint = if (row.streak > 0) accents.rewardText else MaterialTheme.colorScheme.outline,
                             )
                             Text(
                                 text = "${row.streak} j",
@@ -111,7 +111,7 @@ fun HabitCard(
                                 horizontalArrangement = Arrangement.spacedBy(3.dp),
                             ) {
                                 Icon(
-                                    imageVector = Icons.Filled.Shield,
+                                    imageVector = Icons.Rounded.Shield,
                                     contentDescription = null,
                                     modifier = Modifier.size(14.dp),
                                     tint = MaterialTheme.colorScheme.primary,
@@ -180,7 +180,7 @@ private fun ValidateButton(
     ) {
         Box(contentAlignment = Alignment.Center) {
             Icon(
-                imageVector = if (savedByJoker) Icons.Filled.Shield else Icons.Filled.Check,
+                imageVector = if (savedByJoker) Icons.Rounded.Shield else Icons.Rounded.Check,
                 contentDescription = null,
                 modifier = Modifier.size(30.dp),
             )
@@ -259,7 +259,7 @@ private fun WeekDots(
                         if (cell.status == DayStatus.VALIDATED) {
                             Box(contentAlignment = Alignment.Center) {
                                 Icon(
-                                    imageVector = Icons.Filled.Check,
+                                    imageVector = Icons.Rounded.Check,
                                     contentDescription = null,
                                     modifier = Modifier.size(14.dp),
                                 )

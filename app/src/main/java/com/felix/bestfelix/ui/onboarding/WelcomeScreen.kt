@@ -11,10 +11,10 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.StickyNote2
-import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.outlined.AccountBalanceWallet
 import androidx.compose.material.icons.outlined.DoNotDisturbOn
-import androidx.compose.material.icons.outlined.WorkOutline
+import androidx.compose.material.icons.outlined.Flag
+import androidx.compose.material.icons.outlined.TaskAlt
 import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -36,7 +36,7 @@ private data class Block(
 
 private val BLOCKS = listOf(
     Block(
-        icon = Icons.Filled.CheckCircle,
+        icon = Icons.Outlined.TaskAlt,
         title = "Habitudes à prendre",
         description = "Un tap par jour. Ta série monte, les XP et le niveau suivent, " +
             "et tous les 7 jours un joker te protège d'un oubli.",
@@ -48,7 +48,7 @@ private val BLOCKS = listOf(
             "La courbe ne ment pas.",
     ),
     Block(
-        icon = Icons.Outlined.WorkOutline,
+        icon = Icons.Outlined.Flag,
         title = "Projets et épargne",
         description = "Tes projets pro par priorité, avec la tâche du moment, " +
             "et tes objectifs d'épargne en FCFA.",
@@ -102,7 +102,7 @@ fun WelcomeScreen(
                     modifier = Modifier
                         .padding(top = 2.dp)
                         .size(22.dp),
-                    tint = accents.reward,
+                    tint = accents.greenText,
                 )
                 Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                     Text(

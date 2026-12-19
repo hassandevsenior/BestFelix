@@ -8,8 +8,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.outlined.CheckCircle
+import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material3.ExtendedFloatingActionButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.SnackbarHostState
@@ -66,7 +65,6 @@ fun GoodHabitsPane(
     Box(modifier = modifier.fillMaxSize()) {
         if (!state.loading && state.rows.isEmpty()) {
             EmptyState(
-                icon = Icons.Outlined.CheckCircle,
                 title = "Aucune habitude à prendre",
                 message = "Ajoute une habitude, valide-la chaque jour et regarde ta série monter. " +
                     "Tous les 7 jours, le multiplicateur d'XP grimpe.",
@@ -105,7 +103,7 @@ fun GoodHabitsPane(
                 .align(Alignment.BottomEnd)
                 .padding(16.dp),
         ) {
-            Icon(Icons.Filled.Add, contentDescription = null)
+            Icon(Icons.Rounded.Add, contentDescription = null)
             Text("Habitude", modifier = Modifier.padding(start = 8.dp))
         }
     }
